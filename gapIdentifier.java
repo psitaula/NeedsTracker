@@ -1,8 +1,3 @@
-//class is meant to check for gaps by listening to surveys
-//still need to compare to actual community resources to see if its a 
-//like supply chain type problem or lack of resources. probably heavily gonna use listener
-
-
 
 public class gapIdentifier implements Listener {
     private services communityServices;

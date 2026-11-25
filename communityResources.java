@@ -1,40 +1,39 @@
 
-
+import java.util.HashMap;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class communityResources {
 
-    ArrayList<Integer> storedZips = new ArrayList<>();
-    ArrayList<String> resources = new ArrayList<>();
-    Scanner scanner = new Scanner(System.in);
+    private HashMap<String, ArrayList<String>> resourcesByZip;
 
-    public communityResources(ArrayList<String> resources) {
-        this.resources = resources;
+    public communityResources() {
+        resourcesByZip = new HashMap<>();
     }
 
-    public int askZipcode() {
-        System.out.print("Enter your zipcode: ");
-        String zipcode = scanner.nextLine();
+    // Add a resource to a ZIP code
+    public void addResource(String zipcode, String resource) {
 
-        while (!zipcode.matches("\\d{5}")) {
-            System.out.print("Invalid zipcode. Please enter 5 digits: ");
-            zipcode = scanner.nextLine();
+        if (!resourcesByZip.containsKey(zipcode)) {
+            resourcesByZip.put(zipcode, new ArrayList<>());
         }
 
-        System.out.println("Valid zipcode: " + zipcode);
-        return Integer.parseInt(zipcode);
+        resourcesByZip.get(zipcode).add(resource);
     }
 
-    public void compareZip() {
-        int zipcode = askZipcode();
 
-        if (storedZips.contains(zipcode)) {
-            // null - call method that returns stored resources
+    public ArrayList<String> compareZip(String zipcode) {
+
+        if (resourcesByZip.containsKey(zipcode)) {
+            return returnResources(zipcode);
         }
+
+        return new ArrayList<>();
     }
 
-    public void addZip(int zip) {
-        storedZips.add(zip);
+
+    public ArrayList<String> returnResources(String zipcode) {
+        return new ArrayList<>(
+                resourcesByZip.getOrDefault(zipcode, new ArrayList<>())
+        );
     }
 }

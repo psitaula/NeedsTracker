@@ -1,44 +1,25 @@
-//just remembering how to use
+
+
+import GITHUB.Frontend.SurveyGUI;
+import GITHUB.communityResources;
+
 import javax.swing.*;
-import java.util.Scanner;
 
-
+public class main {
 
     public static void main(String[] args) {
 
+        communityResources resources = new communityResources();
+
+        resources.addResource("32789", "Food Bank");
+        resources.addResource("32789", "Housing Assistance");
+        resources.addResource("32802", "Electricity Assistance");
+
         SwingUtilities.invokeLater(() -> {
+            new SurveyGUI(resources);
+        });
 
-            //the whole window itself
-            JFrame frame = new JFrame("test frame");
-            //shows text/pics/things that are not clickable
-            JLabel lable = new JLabel();
-
-            //a section in it
-            JPanel panel = new JPanel();
-
-            JButton b1 = new JButton("New Survey");
-
-            panel.add(lable);
-            panel.add(b1);
-
-            frame.add(panel);
-            frame.setSize(400,300);
-            frame.setDefaultCloseOperation(
-
-                JFrame.EXIT_ON_CLOSE
-
-        );
-        frame.setVisible(true);
-
-        b1.addActionListener(
-
-            e->{
-                Scanner survey = new Scanner("what is the biggest concern in your community?");
-            }
-        );
-
-
-    });
+    }
 }
 
 

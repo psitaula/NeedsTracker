@@ -1,4 +1,3 @@
-//all services are assumed true unless surveys say otherwise for now
 
 public class services {
 
@@ -34,7 +33,12 @@ public class services {
     public void setElectric(boolean electric) {
         this.electric = electric;
     }
+
+
+
+
+
+
+
+
 }
-
-
-

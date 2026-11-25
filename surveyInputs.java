@@ -1,15 +1,33 @@
-//meant to read inputs of surveys. Probably will change the logic
-//that allows this to be like this but its okay for now
 
-//now we need the survey 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class surveyInput {
     private ArrayList<String> responses = new ArrayList<>();
     private ArrayList<Listener> listen = new ArrayList<>();
 
+    private String zipcode = "";
+
+    public void setZipcode(String zipcode) {
+
+        if (zipcode == null || !zipcode.matches("\\d{5}")) {
+            throw new IllegalArgumentException("Enter a valid 5-digit ZIP code.");
+        }
+
+        this.zipcode = zipcode;
+    }
+
+    public String getZipcode() {
+        return zipcode;
+    }
+
     public void addListener(Listener listener) {
         listen.add(listener);
+
+    }
+
+    public void removeListener(Listener listener) {
+        listen.remove(listener);
     }
 
     public void addResponse(String response) {
@@ -22,6 +40,14 @@ public class surveyInput {
         for (Listener listener : listen) {
             listener.responseAdded(response);
         }
+    }
+
+    public void zipcodeEnter() {
+        System.out.println("What is your zipcode?");
+        Scanner zip = new Scanner(System.in);
+        String zipcode = zip.nextLine();
+
+        setZipcode(zipcode);
     }
 
     public void removeResponse(int index) {
